@@ -93,3 +93,48 @@ test('all runtime initializers stay inert without a DSN and exclude replay integ
     }
   }
 });
+
+
+test('identifies a script load failure without reporting its URL or message', () => {
+  const location = 'https://pdfpilot.net/example?file=PRIVATE-SLIDE.pptx';
+  const result = sanitizeErrorEvent({ exception: { values: [
+    { type: 'ChunkLoadError', value: 'Loading chunk failed at ' + location },
+  ] } }, {});
+  assert.equal(result.exception.values[0].type, 'ChunkLoadError');
+  assert.ok(!JSON.stringify(result).includes(location));
+  assert.ok(!JSON.stringify(result).includes('PRIVATE-SLIDE'));
+});
+
+test('global fallback reloads only when the user clicks for a ChunkLoadError', () => {
+  const fs = require('node:fs'), ts = require('typescript');
+  const code = ts.transpileModule(fs.readFileSync('src/app/global-error.tsx', 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText;
+  const jsx = (type, props) => ({ type, props });
+  const mod = { exports: {} };
+  let reloads = 0;
+  const win = { location: { reload: () => reloads++ } };
+  new Function('require', 'module', 'exports', 'window', code)(name => {
+    if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx };
+    if (name === 'react') return { useEffect: () => {} };
+    return {};
+  }, mod, mod.exports, win);
+  const button = obj => {
+    if (!obj || typeof obj !== 'object') return;
+    if (obj.type === 'button') return obj.props;
+    return [obj?.props?.children].flat().flatMap(child => button(child) ?? [])[0];
+  };
+  let resets = 0;
+  const reset = () => resets++;
+  const regular = button(mod.exports.default({ error: new Error('test'), reset }));
+  const chunk = button(mod.exports.default({ error: Object.assign(new Error('test'), { name: 'ChunkLoadError' }), reset }));
+  assert.equal(reloads, 0);
+  assert.equal(regular.children, 'Try again');
+  regular.onClick();
+  assert.equal(resets, 1);
+  assert.equal(reloads, 0);
+  assert.equal(chunk.children, 'Reload page');
+  chunk.onClick();
+  assert.equal(reloads, 1);
+  assert.equal(resets, 1);
+});
