@@ -16,6 +16,8 @@ export default function GlobalError({
     console.error("Unhandled global application error:", error);
   }, [error]);
 
+  const chunkLoadFailed = error.name === "ChunkLoadError";
+
   return (
     <html lang="en">
       <body className="antialiased min-h-screen flex flex-col">
@@ -24,14 +26,15 @@ export default function GlobalError({
             <h1 className="text-2xl font-bold">PDFPilot</h1>
             <p className="text-lg font-semibold">Something went wrong</p>
             <p className="text-muted-foreground">
-              The application failed to load. Please try again — your files were never uploaded
-              anywhere, so nothing was lost.
+              {chunkLoadFailed
+                ? "Part of PDFPilot did not load. Reload this page to try again. You may need to select your files again."
+                : "The application failed to load. Please try again."}
             </p>
             <button
-              onClick={reset}
+              onClick={chunkLoadFailed ? () => window.location.reload() : reset}
               className="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground px-6 py-2 text-sm font-medium hover:bg-primary/90"
             >
-              Try again
+              {chunkLoadFailed ? "Reload page" : "Try again"}
             </button>
           </div>
         </main>

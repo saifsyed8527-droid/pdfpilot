@@ -1,6 +1,6 @@
 import type { ErrorEvent, EventHint } from '@sentry/nextjs';
 
-const errorTypes = new Set(['Error', 'TypeError', 'RangeError', 'ReferenceError', 'SyntaxError', 'URIError', 'EvalError', 'AggregateError']);
+const errorTypes = new Set(['Error', 'TypeError', 'RangeError', 'ReferenceError', 'SyntaxError', 'URIError', 'EvalError', 'AggregateError', 'ChunkLoadError']);
 
 export function sentryOrigin(dsn: string | undefined): string | null {
   if (!dsn) return null;
