@@ -28,8 +28,8 @@
     "description": "Convert PDF text and scans into editable DOCX with free OCR in 41 languages. Choose pages and process in your browser. Review text; exact layout is not preserved."
   },
   "pdf-to-powerpoint": {
-    "title": "PDF to PowerPoint \u2014 PDF Pages to PPTX | PDFPilot",
-    "description": "Convert PDF pages to PPTX in your browser. Keep page appearance or create editable text slides with free OCR in 41 languages. Choose pages, resolution and slide size."
+    "title": "PDF to PowerPoint — Convert PDF to PPTX | PDFPilot",
+    "description": "Convert PDF pages into PowerPoint slides. Choose pages and slide size, then download a PPTX with page images and available text in speaker notes."
   },
   "pdf-to-excel": {
     "title": "PDF to Excel \u2014 Extract Tables to XLSX | PDFPilot",
