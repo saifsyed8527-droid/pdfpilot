@@ -27,6 +27,8 @@ import {
 } from "@/components/tool/PdfToolChrome";
 
 interface PdfToPowerpointClientProps {
+  heading?: string;
+  introduction?: string;
   faqs: FaqInput[];
   related: ResolvedEntity[];
 }
@@ -162,8 +164,8 @@ export function PdfToPowerpointClient(_props: PdfToPowerpointClientProps) {
     return (
       <>
         <PdfToolLanding
-          title={__copy("Convert PDF to PowerPoint")}
-          description={__copy("Page images preserve the PDF appearance. Extracted text is saved in speaker notes.")}
+          title={_props.heading ?? __copy("Convert PDF to PowerPoint")}
+          description={_props.introduction ?? __copy("Page images preserve the PDF appearance. Extracted text is saved in speaker notes.")}
           buttonLabel={__copy("Select PDF file")}
           dropLabel={__copy("or drop PDF here")}
           limitLabel={__copy("PDF up to 100MB · up to 200 selected pages")}

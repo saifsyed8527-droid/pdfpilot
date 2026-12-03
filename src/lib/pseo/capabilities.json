@@ -651,7 +651,7 @@
     "evidence": [
       {
         "path": "src/app/pdf-to-powerpoint/pdf-to-powerpoint-client.tsx",
-        "sha256": "c279c31f42a3d885177529d160bbf2bae98ebdcb8ee23f7f2ec0e9b86fbc2f21"
+        "sha256": "924012f89469b92b21bf4890fc013ae636b14cea123d794d046f6ad5ab56c960"
       },
       {
         "path": "src/lib/engines/pdf-powerpoint-engine.ts",
