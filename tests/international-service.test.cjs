@@ -26,10 +26,10 @@ test('country variants do not invent routes for unrelated tools or homepages',()
   assert.equal(localizedPath('/merge-pdf','ar-SA'),'/ar-sa/damj-pdf');
 });
 test('every published language has the full reviewed service dictionary with stable placeholders',()=>{
-  const keys=require('../src/lib/i18n/service-guides/keys.json');
+  const keys=[...require('../src/lib/i18n/service-guides/keys.json'),...require('../src/lib/i18n/service-guides/workspace-keys.json')];
   for(const locale of getActiveLocales().filter(l=>l.code!=='en')){
     const words=require('../src/lib/i18n/service-guides/'+locale.code+'.json');
-    for(const key of keys){assert.ok(typeof words[key]==='string'&&words[key].trim(),locale.code+': '+key);assert.doesNotMatch(words[key],/ZXQ|QXZ/i);assert.deepEqual(words[key].match(/\{\d+\}/g)||[],key.match(/\{\d+\}/g)||[]);}
+    for(const key of keys){assert.ok(typeof words[key]==='string'&&words[key].trim(),locale.code+': '+key);assert.doesNotMatch(words[key],/ZXQ|QXZ/i);assert.deepEqual((words[key].match(/\{\d+\}/g)||[]).sort(),(key.match(/\{\d+\}/g)||[]).sort());}
   }
 });
 test('regional notes cover every tool without changing conversion capabilities',()=>{

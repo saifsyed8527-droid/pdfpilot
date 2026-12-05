@@ -15,6 +15,8 @@ import { IntentPresentation } from '@/components/pseo/IntentPresentation';
 import { SITE_PRIVACY } from '@/lib/i18n/site-privacy';
 import { ServiceGuideLocale } from './ServiceGuideLocale';
 import styles from './localized-service.module.css';
+import { WorkspaceLocaleProvider } from './WorkspaceText';
+import { workspaceDictionary } from '@/lib/i18n/workspace-dictionary';
 
 const guides = {
   'merge-pdf': () => import('@/app/(english)/merge-pdf/merge-pdf-guide').then(m => m.MergePdfGuide),
@@ -46,13 +48,14 @@ export async function serviceMetadata(page: ServicePage): Promise<Metadata> {
 }
 export async function LocalizedServicePage({ page }: { page: ServicePage }) {
   const c = await copy(page);
+  const workspaceWords = { ...await workspaceDictionary(page.language.code), ...c.words };
   if (page.requested !== c.canonical) permanentRedirect(c.canonical);
   const Workspace = TOOL_WORKSPACES[page.slug], Guide = await guides[page.slug]();
   if (!Workspace) notFound();
   return <>
     <JsonLd data={[getSoftwareApplicationSchema({ name: c.name, path: c.canonical, description: c.description, inLanguage: page.locale }), getBreadcrumbSchema([{ name: c.t('Home'), path: localizedPath('/', page.language.code) }, { name: c.name, path: c.canonical }])]} />
     <div id={`${page.slug}-tool`} tabIndex={-1}>
-      <IntentPresentation title={c.name} description={c.intro} privacy={SITE_PRIVACY[page.language.code]}><Workspace locale={page.language.code} /></IntentPresentation>
+      <WorkspaceLocaleProvider locale={page.language.code} words={workspaceWords}><IntentPresentation title={c.name} description={c.intro} privacy={SITE_PRIVACY[page.language.code]}><Workspace locale={page.language.code} /></IntentPresentation></WorkspaceLocaleProvider>
     </div>
     <div className={styles.service} lang={page.locale} dir={page.language.dir} data-service-guide>
       {page.region && <aside className={styles.region} aria-label={page.region.name}>
