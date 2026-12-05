@@ -1,3 +1,4 @@
+import { getRegion, isServiceTool } from './regions';
 import resourceAliases from "./resource-aliases.json";
 import { DEFAULT_LOCALE, isToolOnlyLocale, getLocale, getLocaleBySegment, type LocaleCode } from "./locales";
 import { CORE_PAGE_PATHS, getCorePageKeyFromPath, type CorePageKey } from "./core-content";
@@ -6,6 +7,8 @@ import { hasLocalizedTool } from "./indexable-locales";
 import { isLaunchTool } from "@/lib/launch-catalog";
 
 export function localizedPath(path: string, localeCode: string): string {
+  const region = getRegion(localeCode);
+  if (region) return isServiceTool(path.slice(1)) ? `/${region.segment}/${CORE_PAGE_PATHS[region.language][getCorePageKeyFromPath(path) ?? "home"] || path.slice(1)}` : localizedPath(path, region.language);
   const locale = getLocale(localeCode);
   if (!locale || locale.code === DEFAULT_LOCALE) return path;
   if (isToolOnlyLocale(locale.code) && path !== "/" && !isLaunchTool(path.slice(1))) return path;
@@ -28,8 +31,14 @@ export function localizedToolPath(slug: string, localeCode: LocaleCode): string 
   return coreKey ? localizedCorePath(coreKey, localeCode) : localizedPath(`/${slug}`, localeCode);
 }
 
-export function parseLocalizedPath(pathname: string): { locale: LocaleCode; path: string; pageKey?: CorePageKey; toolPath?: string } {
+export function parseLocalizedPath(pathname: string): { locale: LocaleCode; path: string; pageKey?: CorePageKey; toolPath?: string; region?: string } {
   const segments = pathname.split("/").filter(Boolean);
+  const region = segments[0] ? getRegion(segments[0]) : undefined;
+  if (region) {
+    const base = getLocale(region.language)!;
+    const parsed = parseLocalizedPath((base.segment ? `/${base.segment}` : "") + "/" + segments.slice(1).join("/"));
+    return { ...parsed, region: region.code };
+  }
   const locale = segments[0] ? getLocaleBySegment(segments[0]) : undefined;
   if (!locale || locale.code === DEFAULT_LOCALE) {
     const path = pathname || "/";

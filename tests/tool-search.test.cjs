@@ -55,7 +55,7 @@ function render(entry, fn, states, pathname = "/", props = {}) {
     "@/lib/search":{searchToolSuggestions},
     "@/lib/category-colors":{getCategoryStyle:()=>({label:"organize"})},
     "@/lib/i18n/locales":{getLocale:()=>({code:locale,dir:"ltr"})},
-    "@/lib/i18n/url-strategy":{parseLocalizedPath:()=>({locale}),localizedPath:path=>path,localizedCorePath:()=>"/",localizedToolPath},
+    "@/lib/i18n/url-strategy":{parseLocalizedPath:()=>({locale}),localizedPath:(path,lang)=>tools.some(t=>t.path===path)?localizedToolPath(path.slice(1),lang):path,localizedCorePath:()=>"/",localizedToolPath},
     "@/lib/i18n/ui-copy":{uiText:(_,s)=>s,localizedToolName},
     "@/lib/i18n/tool-summaries":{localizedToolSummary:(_slug,_lang,description)=>description},
     "@/lib/i18n/core-content":{CORE_COPY:{fr:{home:{h1:"PDF",intro:"Outils"}}}},

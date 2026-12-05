@@ -59,14 +59,15 @@ export const viewport: Viewport = {
 };
 
 export default async function DocumentShell({
-  children, locale,
+  children, locale, htmlLang,
 }: Readonly<{
   children: React.ReactNode;
   locale: Locale;
+  htmlLang?: string;
 }>) {
   const workspaceWords = await workspaceDictionary(locale.code);
   return (
-    <html lang={locale.code} dir={locale.dir} className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={htmlLang ?? locale.code} dir={locale.dir} className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="antialiased min-h-screen flex flex-col">
         <WorkspaceLocaleProvider locale={locale.code} words={workspaceWords}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>

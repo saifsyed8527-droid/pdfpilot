@@ -9,9 +9,9 @@ test('retirement is segment scoped and excludes real tools and essential navigat
  }
  for(const path of ['/merge-pdf','/fill-pdf','/categories','/privacy','/templates-new'])assert.equal(retired(path),false);
 });
-test('index inventory retains 3004 URLs and no retired pages or alternates',()=>{
+test('index inventory retains 3029 URLs and no retired pages or alternates',()=>{
  const entries=loadTs('src/lib/seo/index-inventory.ts').getIndexEntries();
- assert.equal(entries.length,3004);
+ assert.equal(entries.length,3029);
  for(const e of entries)for(const url of [e.url,...Object.values(e.alternates?.languages??{})])assert.doesNotMatch(new URL(url).pathname,/\/(templates|pdf-workflows|integrations|workflows)(\/|$)/);
  assert.ok(entries.some(e=>e.url==='https://pdfpilot.net/hi/merge-pdf'));
  assert.ok(entries.some(e=>e.url==='https://pdfpilot.net/categories'));

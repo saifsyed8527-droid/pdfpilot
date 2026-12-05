@@ -94,8 +94,8 @@ test("locale does not leak into document transformation code", () => {
 
 test("client language navigation updates page language and scroll hint reaches its end", () => {
   const navbar = fs.readFileSync("src/components/navbar.tsx", "utf8");
-  assert.ok(navbar.includes("document.documentElement.lang = locale.code"));
+  assert.ok(navbar.includes("document.documentElement.lang = parsedPath.region ?? locale.code"));
   assert.ok(navbar.includes("document.documentElement.dir = locale.dir"));
-  assert.ok(navbar.includes("[parsedPath.locale]"));
+  assert.ok(navbar.includes("[parsedPath.locale, parsedPath.region]"));
   assert.ok(navbar.includes("el.scrollHeight - el.clientHeight - el.scrollTop > 4"));
 });

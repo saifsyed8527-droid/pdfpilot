@@ -21,9 +21,9 @@ test('workspace text preserves filenames, input data, unknown errors and escaped
  assert.equal(translateWorkspaceText(words,'unknown code E42'),'unknown code E42');
 });
 test('published inventory retains tool locales without retired resources',()=>{
- const entries=getIndexEntries(),urls=new Set(entries.map(e=>e.url));assert.equal(urls.size,3004);assert.equal(entries.length,urls.size);
+ const entries=getIndexEntries(),urls=new Set(entries.map(e=>e.url));assert.equal(urls.size,3029);assert.equal(entries.length,urls.size);
  for(const code of TOOL_ONLY_LOCALE_CODES){const prefix='https://pdfpilot.net/'+code.toLowerCase();assert.equal(entries.filter(e=>e.url===prefix||e.url.startsWith(prefix+'/')).length,110,code);assert.ok(!Object.hasOwn(getHreflangLanguagesMap('/guides'),code));}
- assert.equal(getActiveLocales().length,26);assert.equal(Object.keys(getHreflangLanguagesMap('/merge-pdf')).length,27);
+ assert.equal(getActiveLocales().length,26);assert.equal(Object.keys(getHreflangLanguagesMap('/merge-pdf')).length,32);
 });
 test('native tool names find the correct local tool URL for every new language',()=>{
  for(const code of TOOL_ONLY_LOCALE_CODES){const index=TOOLS.map(tool=>({type:'tool',name:localizedToolName(tool.slug,code,tool.name),description:'',path:localizedToolPath(tool.slug,code),haystack:localizedToolName(tool.slug,code,tool.name).toLowerCase()}));for(const entry of index){assert.ok(searchAll(index,entry.name).tools.some(result=>result.path===entry.path),code+': '+entry.path);}}

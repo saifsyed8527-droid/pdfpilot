@@ -1,3 +1,4 @@
+import { REGIONS, SERVICE_TOOLS } from '../i18n/regions';
 import { isRetiredResourcePath } from "./retired-routes";
 import resourcePages from "../i18n/resource-pages.json";
 import searchHolds from "../content/search-holds.json";
@@ -45,5 +46,6 @@ export function getIndexEntries(): MetadataRoute.Sitemap {
         url: BASE_URL + localizedPath(path, locale.code),
         alternates: { languages: getHreflangLanguagesMap(path) },
       })));
-  return [...englishEntries, ...localizedEntries];
+  const regionalEntries = REGIONS.flatMap(region => SERVICE_TOOLS.map(slug => ({ url: BASE_URL + localizedPath(`/${slug}`, region.code), alternates: { languages: getHreflangLanguagesMap(`/${slug}`) } })));
+  return [...englishEntries, ...localizedEntries, ...regionalEntries];
 }

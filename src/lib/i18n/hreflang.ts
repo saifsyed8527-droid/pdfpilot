@@ -1,3 +1,4 @@
+import { REGIONS, isServiceTool } from './regions';
 import { isRetiredResourcePath } from "../seo/retired-routes";
 /** Reciprocal alternates include only locales whose main content passed the shared indexability policy. */
 
@@ -22,6 +23,8 @@ export function getHreflangAlternates(canonicalPath: string): HreflangAlternate[
     hreflang: locale.code,
     href: `${BASE_URL}${localizedPath(canonicalPath, locale.code)}`,
   }));
+
+  if (isServiceTool(canonicalPath.slice(1))) for (const region of REGIONS) alternates.push({ hreflang: region.code, href: `${BASE_URL}${localizedPath(canonicalPath, region.code)}` });
 
   alternates.push({
     hreflang: "x-default",

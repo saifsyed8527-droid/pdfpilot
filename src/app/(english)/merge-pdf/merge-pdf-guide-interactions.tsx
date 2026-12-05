@@ -1,4 +1,5 @@
 "use client";
+import { useGuideTranslation } from "@/components/i18n/ServiceGuideLocale";
 
 import { useId, useRef, useState } from "react";
 
@@ -8,6 +9,7 @@ const assets = "/images/merge-pdf/";
 export function Screenshot({
   src, alt, caption, diagram = false,
 }: { src: string; alt: string; caption: string; diagram?: boolean }) {
+  const localize = useGuideTranslation();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const captionId = useId();
@@ -18,7 +20,7 @@ export function Screenshot({
     dialog.current?.showModal();
   }
 
-  return (
+  return localize((
     <figure className={`figure${diagram ? " brief-diagram" : ""}`}>
       {!diagram && <div className="panelbar"><span><i className="livepoint" aria-hidden="true" />Inside PDFPilot</span><span>Click to enlarge ↗</span></div>}
       <button type="button" className="zoom" ref={trigger} onClick={enlarge} aria-label={`Enlarge: ${alt}`} aria-haspopup="dialog">
@@ -34,7 +36,7 @@ export function Screenshot({
         {opened && <img src={assets + src} alt={alt} />}
       </dialog>
     </figure>
-  );
+  ));
 }
 
 const steps = [
@@ -45,9 +47,10 @@ const steps = [
 ];
 
 export function Walkthrough() {
+  const localize = useGuideTranslation();
   const [active, setActive] = useState(0);
   const step = steps[active];
-  return (
+  return localize((
     <div className="gallery">
       <ol className="stepcol" aria-label="Four steps to merge PDF files">
         {steps.map((item, index) => <li key={item.text}>
@@ -66,12 +69,13 @@ export function Walkthrough() {
         </div>
       </div>
     </div>
-  );
+  ));
 }
 
 export function FileOrderExample() {
+  const localize = useGuideTranslation();
   const [reversed, setReversed] = useState(false);
-  return (
+  return localize((
     <div className="flow">
       <div className="flowhead"><strong>Two documents → one PDF</strong><button type="button" className="smallbutton" aria-pressed={reversed} onClick={() => setReversed(!reversed)}>Swap file order</button></div>
       <Screenshot diagram src={reversed ? "file-order-b-a.svg" : "file-order-a-b.svg"}
@@ -80,10 +84,11 @@ export function FileOrderExample() {
       <p className="resultlabel" aria-live="polite">One PDF · 4 pages · {reversed ? "B before A" : "A before B"}</p>
       <small>Illustration of document order, not a screenshot.</small>
     </div>
-  );
+  ));
 }
 
 export function ReturnToTool() {
+  const localize = useGuideTranslation();
   function returnToTool() {
     const tool = document.getElementById("merge-pdf-tool");
     if (!tool) return;
@@ -91,7 +96,7 @@ export function ReturnToTool() {
     // Focus the existing selection action without opening the file picker.
     const button = Array.from(tool.querySelectorAll<HTMLButtonElement>("button:not([disabled])"))
       .find((element) => /^(Select PDF files|Add more PDFs|Start over)$/.test(element.textContent?.trim() ?? "") || element.getAttribute("aria-label") === "Add more PDFs");
-    (button ?? tool).focus({ preventScroll: true });
+    (button ?? tool.querySelector<HTMLButtonElement>("button:not([disabled])") ?? tool).focus({ preventScroll: true });
   }
-  return <button type="button" className="primary" onClick={returnToTool}>Select PDF files</button>;
+  return localize(<button type="button" className="primary" onClick={returnToTool}>Select PDF files</button>);
 }

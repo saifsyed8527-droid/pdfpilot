@@ -1,4 +1,5 @@
 "use client";
+import { useGuideTranslation } from "@/components/i18n/ServiceGuideLocale";
 import { useId, useRef, useState } from "react";
 const assets = "/images/pdf-to-powerpoint/";
 const sizes: Record<string, {
@@ -17,11 +18,12 @@ type Step = {
     alt: string;
 };
 export function Screenshot({ src, alt, caption }: Shot) {
+  const localize = useGuideTranslation();
     const dialog = useRef<HTMLDialogElement>(null), trigger = useRef<HTMLButtonElement>(null);
     const captionId = useId();
     const [opened, setOpened] = useState(false);
     const [full, setFull] = useState(false);
-    return <figure className="figure">
+    return localize(<figure className="figure">
     <button type="button" className="zoom" ref={trigger} aria-label={`Enlarge: ${alt}`} aria-haspopup="dialog" onClick={() => { setOpened(true); setFull(false); dialog.current?.showModal(); }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- optimized original screenshot with intrinsic dimensions. */}
       <img loading="lazy" decoding="async" src={assets + src} alt={alt} width={sizes[src].width} height={sizes[src].height}/>
@@ -38,13 +40,14 @@ export function Screenshot({ src, alt, caption }: Shot) {
       {/* eslint-disable-next-line @next/next/no-img-element -- full screenshot is loaded only when requested. */}
       <div className="image-scroll">{opened && <img src={assets + src} alt={alt}/>}</div>
     </dialog>
-  </figure>;
+  </figure>);
 }
 export function Gallery({ steps }: {
     steps: Step[];
 }) {
+  const localize = useGuideTranslation();
     const [active, setActive] = useState(0), step = steps[active];
-    return <div className="gallery">
+    return localize(<div className="gallery">
     <div className="stepcol" role="group" aria-label="PDF conversion screenshots">
       {steps.map((item, i) => <button key={item.title} type="button" className={`step${active === i ? " active" : ""}`} aria-pressed={active === i} onClick={() => setActive(i)}>
           <span className="stepno" aria-hidden="true">{i + 1}</span>
@@ -57,13 +60,14 @@ export function Gallery({ steps }: {
     <div className="shotcol">
       <Screenshot src={step.src} alt={step.alt} caption={step.alt}/>
     </div>
-  </div>;
+  </div>);
 }
 const routes = { slide: ['Your PDF page becomes an image.', 'The slide preserves the page as a picture. Its text and artwork are not separate editable slide objects.'], notes: ['Extracted text goes into speaker notes.', 'Available selectable text is separate from the visible slide. Review it in PowerPoint’s notes area.'], scan: ['Scanned text needs recognition.', 'Free OCR can add recognized text to speaker notes. The visible slide remains an image; check OCR text for errors.'] };
 export function OutputIllustration() {
+  const localize = useGuideTranslation();
     const [route, setRoute] = useState<keyof typeof routes>("slide");
     const values = routes[route];
-    return <div className={"concept output-model"} aria-label={"Original illustration of PDF page images and PowerPoint speaker notes"}>
+    return localize(<div className={"concept output-model"} aria-label={"Original illustration of PDF page images and PowerPoint speaker notes"}>
     <div className={"concept-title"}>One page. Two distinct places in PowerPoint.</div>
     <div className={"conceptcontrols"} role={"group"} aria-label={"Explore the output"}>
     <button type="button" aria-pressed={route === "slide"} onClick={() => setRoute("slide")}>Visible slide</button>
@@ -127,16 +131,17 @@ export function OutputIllustration() {
     <p id={"route-output-note"}>{values[1]}</p>
     </div>
     <small>Original explanatory illustration. Review the tested PowerPoint sample below.</small>
-    </div>;
+    </div>);
 }
 export function ReturnToTool() {
+  const localize = useGuideTranslation();
     function go() {
         const tool = document.getElementById("pdf-to-powerpoint-tool");
         if (!tool)
             return;
         tool.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
         const button = Array.from(tool.querySelectorAll<HTMLButtonElement>("button:not([disabled])")).find(x => /^(Select PDF file|Start over|Replace PDF file)$/i.test(x.textContent?.trim() ?? "") || x.getAttribute("aria-label") === "Replace PDF file");
-        (button ?? tool).focus({ preventScroll: true });
+        (button ?? tool.querySelector<HTMLButtonElement>("button:not([disabled])") ?? tool).focus({ preventScroll: true });
     }
-    return <button type="button" className="primary" onClick={go}>Select PDF file</button>;
+    return localize(<button type="button" className="primary" onClick={go}>Select PDF file</button>);
 }

@@ -1,3 +1,5 @@
+import { LocalizedServicePage, resolveServicePage, serviceMetadata } from '@/components/i18n/LocalizedServicePage';
+import { REGIONS, SERVICE_TOOLS } from '@/lib/i18n/regions';
 import { isRetiredResourcePath } from "@/lib/seo/retired-routes";
 import { parseLocalizedPath } from "@/lib/i18n/url-strategy";
 import RouteRelatedLinks from "@/components/seo/RouteRelatedLinks";
@@ -39,7 +41,7 @@ function resolvePage(localeSegment: string, slugParts: string[] | undefined): Re
 }
 
 export function generateStaticParams() {
-  return [...getActiveLocales()
+  return [...REGIONS.flatMap(region => SERVICE_TOOLS.map(slug => ({ locale: region.segment, slug: resourceLocalizedPath(`/${slug}`, region.code).split("/").slice(2) }))), ...getActiveLocales()
     .filter((locale) => locale.code !== "en")
     .flatMap((locale) => [
       ...(!isToolOnlyLocale(locale.code) ? RESOURCE_PATHS.map(path => ({ locale: locale.segment, slug: path.slice(1).split("/") })) : []),
@@ -50,6 +52,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Params; searchParams?: Promise<Record<string,string|string[]|undefined>> }): Promise<Metadata> {
   const { locale: segment, slug } = await params;
+  const service = resolveServicePage(segment, slug);
+  if (service) return serviceMetadata(service);
   if (isRetiredResourcePath(parseLocalizedPath(`/${segment}/${(slug ?? []).join("/")}`).path)) notFound();
   const resourceLocale = getLocaleBySegment(segment), resourcePath = "/" + (slug ?? []).join("/");
   if (resourceLocale?.active && resourceLocale.code !== "en" && !isToolOnlyLocale(resourceLocale.code) && isResourcePath(resourcePath)) return resourceMetadata(resourcePath, resourceLocale);
@@ -89,6 +93,8 @@ export async function generateMetadata({ params }: { params: Params; searchParam
 
 async function LocalizedPage({ params }: { params: Params; searchParams?: Promise<Record<string,string|string[]|undefined>> }) {
   const { locale: segment, slug } = await params;
+  const service = resolveServicePage(segment, slug);
+  if (service) return <LocalizedServicePage page={service} />;
   if (isRetiredResourcePath(parseLocalizedPath(`/${segment}/${(slug ?? []).join("/")}`).path)) notFound();
   const resourceLocale = getLocaleBySegment(segment), resourcePath = "/" + (slug ?? []).join("/");
   if (resourceLocale?.active && resourceLocale.code !== "en" && !isToolOnlyLocale(resourceLocale.code) && isResourcePath(resourcePath)) {

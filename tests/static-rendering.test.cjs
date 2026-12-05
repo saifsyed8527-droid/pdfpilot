@@ -9,7 +9,7 @@ test('public document and tool links do not read request headers or force Englis
     assert.ok(!source.includes('force-static'), path);
   }
   assert.ok(read('src/app/[locale]/layout.tsx').includes('getLocaleBySegment(segment)'));
-  assert.ok(read('src/components/DocumentShell.tsx').includes('lang={locale.code}'));
+  assert.ok(read('src/components/DocumentShell.tsx').includes('lang={htmlLang ?? locale.code}'));
 });
 test('localized catchall preserves route-scoped links and explicit locale', () => {
   assert.ok(read('src/app/[locale]/[...slug]/page.tsx').includes('<RouteRelatedLinks'));
