@@ -1,3 +1,4 @@
+import { getRegion } from '../i18n/regions';
 import { getIndexEntries } from './index-inventory';
 import { getActiveLocales } from '../i18n/locales';
 import { TOOLS } from '../tools';
@@ -7,6 +8,7 @@ const base='https://pdfpilot.net';
 export const SITEMAP_FAMILIES=['core','pt-br','locales','resources','workflows-templates'] as const;
 const FAMILY_CHUNK_SIZE = 1000;
 export function sitemapFamily(path: string): typeof SITEMAP_FAMILIES[number] {
+ if(getRegion(path.split('/')[1] ?? ''))return 'locales';
  if(path==='/pt-br'||path.startsWith('/pt-br/'))return 'pt-br';
  if(getActiveLocales().some(l=>l.code!=='en'&&(path===`/${l.segment}`||path.startsWith(`/${l.segment}/`))))return 'locales';
  if(path.startsWith('/templates')||path.startsWith('/pdf-workflows'))return 'workflows-templates';

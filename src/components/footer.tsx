@@ -7,7 +7,7 @@ import { FileText } from "lucide-react";
 import { TOOLS } from "@/lib/tools";
 import { CATEGORIES, type CategoryEntity } from "@/lib/content/categories";
 import { CORE_COPY } from "@/lib/i18n/core-content";
-import { localizedCorePath, localizedToolPath, parseLocalizedPath } from "@/lib/i18n/url-strategy";
+import { localizedCorePath, parseLocalizedPath } from "@/lib/i18n/url-strategy";
 import { localizedToolName, uiText } from "@/lib/i18n/ui-copy";
 import resourceNav from "@/lib/i18n/resource-nav.json";
 import { localizedPath } from "@/lib/i18n/url-strategy";
@@ -75,7 +75,7 @@ export function Footer() {
       const tool = TOOLS.find((item) => item.path === link.href);
       const categoryLabel = (resourceNav[parsedPath.locale].categories as Record<string,string>)[link.href];
       if (categoryLabel) return { name: categoryLabel, href: localizedPath(link.href,parsedPath.locale) };
-      return tool ? { name: localizedToolName(tool.slug, parsedPath.locale, tool.name), href: localizedToolPath(tool.slug, parsedPath.locale) }
+      return tool ? { name: localizedToolName(tool.slug, parsedPath.locale, tool.name), href: localizedPath(tool.path, parsedPath.region ?? parsedPath.locale) }
         : { ...link, href: localizedPath(link.href, parsedPath.locale), name: uiText(parsedPath.locale, link.name) };
     }),
   }));

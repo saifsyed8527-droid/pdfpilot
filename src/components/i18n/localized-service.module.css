@@ -1,0 +1,9 @@
+.service { background: white; color: #101a30; }
+.region { max-width: 1040px; margin: 0 auto 32px; padding: 20px 24px; border: 1px solid #dce3ed; border-radius: 16px; background: #f5f7fb; line-height: 1.7; }
+.region p { margin-top: 8px; color: #62718a; }
+.evidence { max-width: 1040px; margin: 0 auto; padding: 12px 24px; color: #62718a; font-size: 13px; }
+.service[dir="rtl"] :global(.step), .service[dir="rtl"] :global(.decisiontable), .service[dir="rtl"] :global(.related-card) { text-align: right; }
+.service :global(.decisiontable) { overflow-wrap: anywhere; }
+.service :global(.task-link), .service :global(.primary) { white-space: normal; }
+.service :global(.output-svg), .service :global(.selection-flow) { direction: ltr; }
+@media (max-width: 680px) { .region { margin-inline: 20px; padding: 16px; } }

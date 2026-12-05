@@ -10,7 +10,7 @@ import { searchToolSuggestions } from "@/lib/search";
 import { getCategoryStyle } from "@/lib/category-colors";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { localizedPath, localizedCorePath, localizedToolPath, parseLocalizedPath } from "@/lib/i18n/url-strategy";
+import { localizedPath, localizedCorePath, parseLocalizedPath } from "@/lib/i18n/url-strategy";
 import { localizedToolName, uiText } from "@/lib/i18n/ui-copy";
 import { getLocale } from "@/lib/i18n/locales";
 
@@ -113,9 +113,9 @@ export function Navbar() {
     // Next preserves the root layout during client navigation. Keep the page's
     // accessibility language in sync; never modify uploaded document content.
     const locale = getLocale(parsedPath.locale)!;
-    document.documentElement.lang = locale.code;
+    document.documentElement.lang = parsedPath.region ?? locale.code;
     document.documentElement.dir = locale.dir;
-  }, [parsedPath.locale]);
+  }, [parsedPath.locale, parsedPath.region]);
 
   useEffect(() => {
     if (openMenu !== "all") return;
@@ -197,7 +197,7 @@ export function Navbar() {
     <ul className="space-y-1" data-tool-search-results>
       {matchingTools.map(tool => (
         <li key={tool.slug}>
-          <Link href={localizedToolPath(tool.slug, parsedPath.locale)} onClick={onClick}
+          <Link href={localizedPath(tool.path, parsedPath.region ?? parsedPath.locale)} onClick={onClick}
             className="flex items-center gap-3 rounded-lg px-2 py-3 text-sm hover:bg-muted focus-visible:bg-muted">
             <ToolIconSquare tool={tool} />{toolName(tool)}
           </Link>
@@ -224,7 +224,7 @@ export function Navbar() {
             {FLAGSHIP_TOOLS.map((tool) => (
               <Link
                 key={tool.path}
-                href={localizedToolPath(tool.slug, parsedPath.locale)}
+                href={localizedPath(tool.path, parsedPath.region ?? parsedPath.locale)}
                 className="px-3.5 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
               >
                 {toolName(tool)}
@@ -316,7 +316,7 @@ export function Navbar() {
                   {CONVERT_TO_PDF.map((tool) => (
                     <li key={tool.path}>
                       <Link
-                        href={localizedToolPath(tool.slug, parsedPath.locale)}
+                        href={localizedPath(tool.path, parsedPath.region ?? parsedPath.locale)}
                         role="menuitem"
                         className="flex items-center gap-3 px-2.5 py-2 -mx-2.5 rounded-md text-sm text-foreground hover:bg-muted focus-visible:bg-muted transition-colors"
                         onClick={() => setOpenMenu(null)}
@@ -336,7 +336,7 @@ export function Navbar() {
                   {CONVERT_FROM_PDF.map((tool) => (
                     <li key={tool.path}>
                       <Link
-                        href={localizedToolPath(tool.slug, parsedPath.locale)}
+                        href={localizedPath(tool.path, parsedPath.region ?? parsedPath.locale)}
                         role="menuitem"
                         className="flex items-center gap-3 px-2.5 py-2 -mx-2.5 rounded-md text-sm text-foreground hover:bg-muted focus-visible:bg-muted transition-colors"
                         onClick={() => setOpenMenu(null)}
@@ -392,7 +392,7 @@ export function Navbar() {
                       {category.tools.map((tool) => (
                         <li key={tool.path}>
                           <Link
-                            href={parsedPath.locale === "en" ? tool.path : localizedToolPath(tool.slug, parsedPath.locale)}
+                            href={localizedPath(tool.path, parsedPath.region ?? parsedPath.locale)}
                             className="flex items-center gap-3 px-2.5 py-2 -mx-2.5 rounded-md text-sm text-foreground hover:bg-muted focus-visible:bg-muted transition-colors"
                             onClick={() => setOpenMenu(null)}
                           >
@@ -449,7 +449,7 @@ export function Navbar() {
                     </button>
                     {expanded && <ul id={`mobile-tools-${index}`} className="space-y-1 pb-4">
                       {tools.map(tool => <li key={tool.slug}>
-                        <Link href={localizedToolPath(tool.slug, parsedPath.locale)} onClick={() => setMobileMenuOpen(false)}
+                        <Link href={localizedPath(tool.path, parsedPath.region ?? parsedPath.locale)} onClick={() => setMobileMenuOpen(false)}
                           className="flex items-center gap-3 rounded-lg px-2 py-3 text-sm hover:bg-muted focus-visible:bg-muted">
                           <ToolIconSquare tool={tool} />{toolName(tool)}
                         </Link>

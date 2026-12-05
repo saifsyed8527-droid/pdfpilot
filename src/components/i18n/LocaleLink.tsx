@@ -8,12 +8,12 @@ import { localizedPath, parseLocalizedPath } from "@/lib/i18n/url-strategy";
 
 /** Localize application navigation, never filenames, external URLs or document content. */
 export function LocaleLink({ href, ...props }: ComponentProps<typeof Link>) {
-  const { locale } = parseLocalizedPath(usePathname());
+  const { locale, region } = parseLocalizedPath(usePathname());
   let destination = href;
   if (typeof href === "string") {
     const [path] = href.split(/[?#]/);
     if (path === "/" || isLaunchTool(path.slice(1))) {
-      destination = localizedPath(path, locale) + href.slice(path.length);
+      destination = localizedPath(path, region ?? locale) + href.slice(path.length);
     }
   }
   return <Link {...props} href={destination} />;

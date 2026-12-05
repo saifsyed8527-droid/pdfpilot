@@ -1,4 +1,5 @@
 "use client";
+import { REGIONS, isServiceTool } from '@/lib/i18n/regions';
 
 import Link from "next/link";
 import { Check, Globe2 } from "lucide-react";
@@ -49,13 +50,13 @@ export function LanguageSwitcher({ currentPathname }: { currentPathname: string 
         ref={buttonRef}
         type="button"
         className="flex cursor-pointer list-none items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
-        aria-label="Choose language"
+        aria-label={uiText(parsed.locale, "Website language")}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
         <Globe2 className="h-4 w-4" aria-hidden />
-        <span className="hidden lg:inline">{activeLocales.find((item) => item.code === parsed.locale)?.nativeName}</span>
+        <span className="hidden lg:inline">{REGIONS.find(item => item.code === parsed.region)?.name ?? activeLocales.find((item) => item.code === parsed.locale)?.nativeName}</span>
       </button>
       <div hidden={!open} id={panelId} aria-label="Languages" className="absolute end-0 z-[70] mt-2 max-h-[min(70vh,32rem)] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border bg-white p-2 shadow-xl dark:bg-slate-900">
         <p className="px-3 py-2 text-xs text-muted-foreground">{uiText(parsed.locale, "Website language")}</p>
@@ -66,14 +67,15 @@ export function LanguageSwitcher({ currentPathname }: { currentPathname: string 
             prefetch={false}
             hrefLang={locale.code}
             lang={locale.code}
-            aria-current={locale.code === parsed.locale ? "page" : undefined}
-            className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm hover:bg-muted focus-visible:bg-muted ${locale.code === parsed.locale ? "font-semibold text-primary" : "text-foreground"}`}
+            aria-current={locale.code === parsed.locale && !parsed.region ? "page" : undefined}
+            className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm hover:bg-muted focus-visible:bg-muted ${locale.code === parsed.locale && !parsed.region ? "font-semibold text-primary" : "text-foreground"}`}
             onClick={() => setOpen(false)}
           >
             <span>{locale.code === "en" && parsed.locale !== "en" ? "Switch to English" : locale.nativeName}</span>
-            {locale.code === parsed.locale && <Check className="h-4 w-4 shrink-0" aria-hidden />}
+            {locale.code === parsed.locale && !parsed.region && <Check className="h-4 w-4 shrink-0" aria-hidden />}
           </Link>
         ))}
+        {isServiceTool(parsed.path.slice(1)) && REGIONS.map(region => <Link key={region.code} href={localizedPath(parsed.path, region.code)} prefetch={false} hrefLang={region.code} lang={region.code} aria-current={parsed.region === region.code ? "page" : undefined} className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm hover:bg-muted focus-visible:bg-muted" onClick={() => setOpen(false)}><span>{region.name}</span>{parsed.region === region.code && <Check className="h-4 w-4 shrink-0" aria-hidden />}</Link>)}
         <p className="mt-2 border-t px-3 py-2 text-xs leading-5 text-muted-foreground">{uiText(parsed.locale, "Changing the website language does not translate your documents.")}</p>
       </div>
     </div>

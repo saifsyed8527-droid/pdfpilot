@@ -1,0 +1,32 @@
+{
+  "merge-pdf": {
+    "name": "Merge PDF",
+    "title": "Merge PDF — Combine Files in Your Chosen Order | PDFPilot",
+    "description": "Combine PDF files into one document in the order you choose. Select and arrange your PDFs, merge them, then download the result.",
+    "intro": "Combine PDF files into one document in the order you choose. Select your files, arrange them, then check and download the merged PDF. This online PDF merger works with two documents or several attachments."
+  },
+  "split-pdf": {
+    "name": "Split PDF",
+    "title": "Split PDF — Separate Pages and Ranges | PDFPilot",
+    "description": "Split a PDF into separate documents by pages or ranges. Preview the pages, choose the outputs you need and check each downloaded PDF before sharing.",
+    "intro": "Separate one PDF into the pages or ranges you need. Select your document, choose how to divide it, then check the PDFs you download. This PDF splitter creates separate documents from your chosen page groups."
+  },
+  "compress-pdf": {
+    "name": "Compress PDF",
+    "title": "Compress PDF — Reduce File Size Online | PDFPilot",
+    "description": "Compress PDF files in your browser. Choose a compression level, keep text and forms or use image-only pages, then check file size and quality before sharing.",
+    "intro": "Compress PDF files for sharing or upload. Use the PDF compressor in your browser, choose your settings, and compare the result before sending it. The aim is to reduce PDF size while keeping the document useful—not to change the width or height of its pages."
+  },
+  "pdf-to-powerpoint": {
+    "name": "PDF to PowerPoint",
+    "title": "PDF to PowerPoint — Convert PDF to PPTX | PDFPilot",
+    "description": "Convert PDF pages into PowerPoint slides. Choose pages and slide size, then download a PPTX with page images and available text in speaker notes.",
+    "intro": "Convert PDF to PPT in your browser. Each selected page becomes a slide image in a PowerPoint PPTX file, with available text in speaker notes. The original page text and graphics are not separate editable slide objects."
+  },
+  "powerpoint-to-pdf": {
+    "name": "PowerPoint to PDF",
+    "title": "PowerPoint to PDF — Convert PPTX Online | PDFPilot",
+    "description": "Convert PPTX presentations to PDF in your browser. Check slide layout, text and images before sharing. Legacy PPT files need a different export route.",
+    "intro": "Convert PPTX to PDF in your browser, ready to read or share. Choose your PowerPoint presentation and check the finished PDF before sending it. This tool accepts .pptx files; older .ppt files need a different export route."
+  }
+}
